@@ -507,11 +507,30 @@ if (grid) {
   });
 }
 
-function handleSubmit() {
+async function handleSubmit() {
   const email = document.getElementById('emailInput').value;
-  if (email) {
-    alert('Got it! We\'ll notify ' + email + ' when GachaPool launches on BSC.');
-    document.getElementById('emailInput').value = '';
+  const btn = document.querySelector('#cta .btn-primary');
+  if (!email || !email.includes('@')) return;
+  btn.textContent = 'Subscribing...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    if (res.ok) {
+      document.getElementById('emailInput').value = '';
+      btn.textContent = '✓ You\'re on the list!';
+      btn.style.background = '#22c55e';
+      setTimeout(() => { btn.textContent = 'Join Waitlist'; btn.style.background = ''; btn.disabled = false; }, 3000);
+    } else {
+      throw new Error('fail');
+    }
+  } catch(e) {
+    btn.textContent = 'Join Waitlist';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again.');
   }
 }
 </script>

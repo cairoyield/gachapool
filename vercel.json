@@ -1,6 +1,9 @@
 {
-  "name": "gachapool",
   "version": 2,
-  "builds": [{ "src": "index.html", "use": "@vercel/static" }],
-  "routes": [{ "src": "/(.*)", "dest": "/index.html" }]
+  "functions": {
+    "api/waitlist.js": {
+      "memory": 128,
+      "maxDuration": 10
+    }
+  }
 }
